@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashutosh Payasi - Mechanical Engineering Student</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Header Section */
+        .header {
+            position: relative;
+            height: 35vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://res.cloudinary.com/dozwmzy0b/image/upload/v1759773530/users/profiles/d4b71afc-b317-4ead-8114-34bcf412a3e0/users/profiles/d4b71afc-b317-4ead-8114-34bcf412a3e0/f5e24cc0-1f0c-4995-8459-b29489a5aedc.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-text {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 30px 20px;
+            text-align: center;
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-image: url('https://res.cloudinary.com/dozwmzy0b/image/upload/v1759772468/users/profiles/2bbac07f-73ab-4f54-8c0f-5267f17e5cfc/users/profiles/2bbac07f-73ab-4f54-8c0f-5267f17e5cfc/2a126c4f-0dc9-4dde-a3a3-8e30683e01ea.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 4px solid #ff6b35;
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .profile-title {
+            color: #ff6b35;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-subtitle {
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .profile-description {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Social Icons */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6b35;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: #ff6b35;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 0 20px;
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 40px 0 30px;
+            position: relative;
+        }
+
+        .section-header h2 {
+            color: #fff;
+            font-size: 1.5rem;
+            padding: 10px 20px;
+            border: 2px solid #ff6b35;
+            display: inline-block;
+            background: #1a1a1a;
+        }
+
+        .gallery-container {
+            position: relative;
+            border: 3px solid #ff6b35;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .gallery-image.active {
+            display: block;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-dot.active {
+            background: #ff6b35;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            padding: 0 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .contact-item i {
+            color: #ff6b35;
+            font-size: 1.2rem;
+        }
+
+        .contact-item span {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Decorative Elements */
+        .decor-icon {
+            position: absolute;
+            color: #ff6b35;
+            opacity: 0.1;
+            font-size: 4rem;
+            pointer-events: none;
+        }
+
+        .decor-icon.top-right {
+            top: 20px;
+            right: 20px;
+        }
+
+        .decor-icon.bottom-left {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .decor-icon.middle-right {
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 400px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .profile-name {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-section,
+        .contact-info {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .contact-info {
+            animation-delay: 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Decorative Icons -->
+        <i class="fas fa-cog decor-icon top-right"></i>
+        <i class="fas fa-graduation-cap decor-icon bottom-left"></i>
+        <i class="fas fa-wrench decor-icon middle-right"></i>
+
+        <!-- Header -->
+        <div class="header">
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-pic"></div>
+            <h2 class="profile-name">Ashutosh Payasi</h2>
+            <p class="profile-title">MECHANICAL ENGINEERING STUDENT</p>
+            <p class="profile-subtitle">2nd Year • Jabalpur Engineering college</p>
+            
+            <p class="profile-description">
+    Passionate 2nd year Mechanical Engineering student with a keen interest in innovation and technology. Always eager to learn new concepts and apply theoretical knowledge to real-world problems. Focused on developing skills in design, manufacturing, and problem-solving. Dedicated ASPARSH team member, contributing to creative projects and collaborative initiatives.
+</p>
+
+
+            <!-- Social Icons -->
+            <div class="social-icons">
+                <a href="#" class="social-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/black_clover88542?igsh=dnE2aG9vaGc5dHFq&utm_source=qr" target="_blank" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.snapchat.com/add/jaxxxx2555?share_id=QrzNnaLzQp2mtHZrdhrOkg&locale=en_IN" target="_blank" class="social-icon">
+                    <i class="fab fa-snapchat-ghost"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://wa.me/916263689097" target="_blank" class="social-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="section-header">
+            <h2>Contact</h2>
+        </div>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>harshpayasi6666@gmail.com</span>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+91 62636 89097</span>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Jabalpur Engineering college</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Social icon interactions
+        const socialIcons = document.querySelectorAll('.social-icon');
+        socialIcons.forEach(icon => {
+            icon.addEventListener('click', () => {
+                icon.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    icon.style.transform = 'translateY(-3px)';
+                }, 100);
+            });
+        });
+
+        // Contact item interactions
+        const contactItems = document.querySelectorAll('.contact-item');
+        contactItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const originalBg = item.style.background;
+                item.style.background = '#ff6b35';
+                setTimeout(() => {
+                    item.style.background = originalBg || '#2a2a2a';
+                }, 200);
+            });
+        });
+
+        // Smooth scroll effect for sections
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.profile-section, .contact-info').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
